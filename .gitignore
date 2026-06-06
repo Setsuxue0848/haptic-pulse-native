@@ -1,0 +1,28 @@
+# macOS / Xcode
+.DS_Store
+DerivedData/
+*.xcuserstate
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+*.xcodeproj/project.xcworkspace/xcuserdata/
+
+# Android / Gradle
+.gradle/
+build/
+**/build/
+local.properties
+captures/
+*.apk
+*.aab
+
+# Signing and secrets
+*.jks
+*.keystore
+*.mobileprovision
+*.p12
+*.cer
+*.env
+
+# Editor
+.idea/
+.vscode/
