@@ -26,7 +26,9 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -71,7 +73,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         requestedOrientation = ActivityInfo.SCREEN_ORIENTATION_PORTRAIT
-        WindowCompat.setDecorFitsSystemWindows(window, false)
+        WindowCompat.setDecorFitsSystemWindows(window, true)
         setContent {
             MaterialTheme {
                 HapticPulseGame()
@@ -177,7 +179,9 @@ private fun HapticPulseGame() {
             modifier = Modifier
                 .fillMaxSize()
                 .background(Brush.verticalGradient(listOf(Color(0xFF0A0F13), Color(0xFF151208))))
+                .safeDrawingPadding()
                 .padding(horizontal = 14.dp, vertical = 28.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Header(state)
@@ -190,6 +194,7 @@ private fun HapticPulseGame() {
                 GameCanvas(
                     state = state,
                     modifier = Modifier
+                        .widthIn(max = 560.dp)
                         .fillMaxWidth()
                         .aspectRatio(1f)
                         .pointerInput(state.running) {
@@ -233,7 +238,12 @@ private fun HapticPulseGame() {
 
 @Composable
 private fun Header(state: GameState) {
-    Row(verticalAlignment = Alignment.Bottom, modifier = Modifier.fillMaxWidth()) {
+    Row(
+        verticalAlignment = Alignment.Bottom,
+        modifier = Modifier
+            .widthIn(max = 560.dp)
+            .fillMaxWidth()
+    ) {
         Column {
             Text("Native vibration", color = Color(0xFF42E8C5), fontSize = 11.sp, fontWeight = FontWeight.Bold)
             Text("脉冲潜行", color = Color.White, fontSize = 34.sp, fontWeight = FontWeight.Black)
@@ -315,7 +325,13 @@ private fun Overlay(message: String, buttonText: String, onStart: () -> Unit) {
 
 @Composable
 private fun Controls(onDirection: (Direction) -> Unit, onTest: () -> Unit) {
-    Row(horizontalArrangement = Arrangement.spacedBy(14.dp), verticalAlignment = Alignment.CenterVertically) {
+    Row(
+        modifier = Modifier
+            .widthIn(max = 560.dp)
+            .fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(14.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
         Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
             PadButton("↑") { onDirection(Direction.Up) }
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
