@@ -381,8 +381,8 @@ private fun tick(
     val movingHazards = next.hazards.map {
         val t = frame / 1_000_000_000.0
         Hazard(P(
-            it.point.x + sin(t + it.point.y) * 0.22f,
-            it.point.y + cos(t + it.point.x) * 0.22f
+            it.point.x + (sin(t + it.point.y) * 0.22).toFloat(),
+            it.point.y + (cos(t + it.point.x) * 0.22).toFloat()
         ))
     }
     next = next.copy(
