@@ -12,6 +12,7 @@ build/
 **/build/
 local.properties
 captures/
+dist/
 *.apk
 *.aab
 
